@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>6-Maktab — Sayti</title>
+  <style>
+    :root{
+      --primary:#004080;
+      --accent:#0066cc;
+      --bg:#f7f9fc;
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;color:#222;}
+    nav{
+      background:var(--primary);
+      color:#fff;
+      padding:14px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:10;
+      box-shadow:0 2px 6px rgba(0,0,0,.08)}
+      nav .emaktab button img{
+        width: 130px;
+        border-radius: 12px;
+        height: 45px;
+      }
+    .logo{font-weight:700;cursor:pointer;font-size: 30px;}
+    .navlinks{display:flex;gap:14px;align-items:center}
+    .navlinks a{color:#fff;text-decoration:none;font-weight:600;margin-right: 25px;font-size: 20px;}
+    .navlinks a:hover{color:var(--accent)}
+    .container{max-width:1000px;margin:28px auto;padding:0 16px}
+    .hero{background:url('./img/6maktab.png') center/cover no-repeat;height:300px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6);margin-bottom:20px}
+    .hero h1{margin:0;font-size:1.5rem;text-align:center;padding:0 12px;margin-top: 200px;}
+    .panel{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.06);margin-top:18px}
+    .small{font-size:.9rem;color:#666}
+    input[type="text"], input[type="password"], textarea{width:100%;padding:10px;border:1px solid #e0e6ef;border-radius:8px;font-size:1rem}
+    input[type="file"]{font-size:.95rem}
+    button{background:var(--primary);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    button.secondary{background:var(--accent)}
+    button.danger{background:#c0392b}
+    .flex{display:flex;gap:10px;align-items:center}
+    .hidden{display:none}
+    .news-section h2{color:var(--primary);margin-bottom:12px;border-bottom:3px solid var(--primary);display:inline-block;padding-bottom:6px}
+    .news-list{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+    .news-item{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.06);display:flex;gap:12px;align-items:flex-start}
+    .news-item img{width:600px;height:400px;object-fit:cover;border-radius:6px;flex-shrink:0}
+    .news-item h3{margin:0 0 6px;color:var(--primary);font-size:3rem;margin-top: 430px;margin-left: -620px;}
+    .news-item p{margin:0;color:#444;font-size:2rem;margin-top: 30px;margin-left: -620px;}
+    .news-actions{margin-top:20px;display:flex;gap:8px}
+    @media(max-width:640px){
+      .news-item{flex-direction:column;align-items:center;text-align:center}
+      .news-item img{width:100%;height:180px}
+      .hero{height:200px}
+      @media(max-width:640px){
+  .news-item img{
+    height:200px;
+  }
+}
+
+      
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo" onclick="location.reload()">6-Maktab</div>
+
+    <div class="navlinks">
+      <a href="./html/malumot.html">
+        6-maktab ma'lumotlari
+      </a>
+      <a href="./html/darsjadvali.html">Dars jadvali</a>
+      <a href="#newsSection" onclick="document.getElementById('newsSection').scrollIntoView({behavior:'smooth'})">
+        Yangiliklar
+      </a>
+      <a href="./html/fastchat.html">
+        sun'iy intelekt
+      </a>
+      <span id="navUser" class="small hidden" style="color:#fff;font-weight:700"></span>
+      <button id="logoutBtn" class="hidden danger" onclick="logout()">Chiqish</button>
+    </div>
+    <div class="emaktab">
+      <a href="https://emaktab.uz" target="_blank" style="color:#aaa;text-decoration:none"><button><img src="./img/emaktab.png" alt=""></button></a> |
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero">
+      <h1>Maktabimiz yangiliklari — ushbu saytga joylab boriladi</h1>
+    </section>
+
+    <section id="newsSection" class="news-section panel">
+      <h2>Yangiliklar</h2>
+      <ul id="newsList" class="news-list"></ul>
+      <p id="noNewsMsg" class="small" style="margin-top:12px;">Hozircha yangiliklar mavjud emas.</p>
+    </section>
+
+    <div id="loginPanel" class="panel">
+      <h3>Kirish (o'qituvchilar uchun)</h3>
+      <input id="loginInput" type="text" placeholder="Login" style="margin-top:8px"/>
+      <input id="passwordInput" type="password" placeholder="Parol" style="margin-top:8px"/>
+      <button style="margin-top:12px" onclick="login()">Kirish</button>
+    </div>
+
+    <div id="addNewsPanel" class="panel hidden">
+      <h3>Yangi yangilik qo‘shish</h3>
+      <input id="titleInput" type="text" placeholder="Sarlavha" style="margin-top:10px" />
+      <textarea id="descInput" rows="3" placeholder="Izoh (qisqacha)" style="margin-top:10px"></textarea>
+      <input id="imageInput" type="file" accept="image/*" style="margin-top:10px" />
+      <div style="margin-top:12px;display:flex;gap:10px">
+        <button onclick="addNews()">Qo'shish</button>
+        <button class="secondary" onclick="cancelAdd()">Bekor qilish</button>
+      </div>
+      <p id="addMsg" class="small" style="margin-top:8px;color:green"></p>
+    </div>
+  </div>
+
+  <footer style="background:#222;color:#aaa;padding:18px 20px;text-align:center;margin-top:28px">
+    <p style="margin:0">
+      <a href="https://emaktab.uz" target="_blank" style="color:#aaa;text-decoration:none">emaktab.uz</a> |
+      <a href="mailto:info@maktab.uz" style="color:#aaa;text-decoration:none">info@maktab.uz</a> 
+    </p>
+  </footer>
+  <style>
+    .secondary{
+      margin-left: -620px;
+    }
+  </style>
+
+<script>
+const allowedUsers = {
+  "otabek": { pwd: "6maktab", name: "Xabibulalyev Otabek" },
+  "Uchqurgon6": { pwd: "6maktab", name: "Mamurova Nargiza" },
+  "Shoirakadirova": { pwd: "6maktab", name: "Kadirova Shoiraxon" },
+  "Jurayevagulmira": { pwd: "6maktab", name: "Jurayeva Gulmira" },
+  "Torayevasalomat": { pwd: "6maktab", name: "Torayeva Salomatxon" },
+  "Saidmurodovzafarjon": { pwd: "6maktab", name: "Saidmuradov Zafarjon" },
+  "ruzimovmansurjon": { pwd: "6maktab", name: "Ruzimov Mansurjon" },
+  "Oxunovadilfuza": { pwd: "6maktab", name: "Oxunova Dilfuza" },
+  "Xasanovdilshodbek": { pwd: "6maktab", name: "Xasanov Dilshod" },
+  "Karimovanargiza": { pwd: "6maktab", name: "Karimova Nargiza" },
+  "Islomova": { pwd: "6maktab", name: "Islomova M" },
+  "Boriboevziyodilla": { pwd: "6maktab", name: "Boriboev Ziyodilla" },
+  "Orifjonovajamila": { pwd: "6maktab", name: "Orifjonova Jamilaxon" },
+  "Maxmudjanova": { pwd: "6maktab", name: "Maxmudjanova Mahpuba" },
+  "Baxritdinovravshanjon": { pwd: "6maktab", name: "Baxritdinov R" },
+  "Asqarova": { pwd: "6maktab", name: "Asqarova S" },
+  "Abdonovaxolidaxon": { pwd: "6maktab", name: "Abdonova Xolidaxon" },
+  "Boynazarovashirmonoy": { pwd: "6maktab", name: "Boynazarova Shirmonoy" },
+};
+
+const newsKey = "maktab6_news_v1";
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadNews();
+  checkSession();
+});
+
+function checkSession() {
+  const logged = sessionStorage.getItem("loggedUser");
+  if (logged && allowedUsers[logged]) setLoggedIn(logged);
+  else setLoggedOut();
+}
+
+function setLoggedIn(username) {
+  document.getElementById('navUser').textContent = "Kirish: " + (allowedUsers[username].name || username);
+  document.getElementById('navUser').classList.remove('hidden');
+  document.getElementById('logoutBtn').classList.remove('hidden');
+  document.getElementById('loginPanel').classList.add('hidden');
+  document.getElementById('addNewsPanel').classList.remove('hidden');
+}
+
+function setLoggedOut() {
+  document.getElementById('navUser').classList.add('hidden');
+  document.getElementById('logoutBtn').classList.add('hidden');
+  document.getElementById('loginPanel').classList.remove('hidden');
+  document.getElementById('addNewsPanel').classList.add('hidden');
+}
+
+function login() {
+  const loginVal = document.getElementById('loginInput').value.trim();
+  const passVal = document.getElementById('passwordInput').value;
+  if (allowedUsers[loginVal] && allowedUsers[loginVal].pwd === passVal) {
+    sessionStorage.setItem("loggedUser", loginVal);
+    setLoggedIn(loginVal);
+    alert("Kirish muvaffaqiyatli ✅");
+  } else {
+    alert("Login yoki parol noto‘g‘ri ❌");
+  }
+}
+
+function logout() {
+  sessionStorage.removeItem("loggedUser");
+  setLoggedOut();
+  alert("Chiqdingiz.");
+}
+
+function loadNews() {
+  let arr = [];
+  try {
+    const st = localStorage.getItem(newsKey);
+    if (st) arr = JSON.parse(st);
+  } catch (e) { arr = []; }
+  renderNews(arr);
+}
+
+function renderNews(arr) {
+  const ul = document.getElementById('newsList');
+  ul.innerHTML = "";
+  if (!arr || arr.length === 0) {
+    document.getElementById('noNewsMsg').style.display = 'block';
+    return;
+  } else {
+    document.getElementById('noNewsMsg').style.display = 'none';
+  }
+  const logged = sessionStorage.getItem("loggedUser");
+  arr.forEach((item, index) => {
+    const li = document.createElement('li');
+    li.className = 'news-item';
+    li.innerHTML = `
+      ${item.img ? `<img src="${item.img}" alt="Yangilik rasmi">` : ''}
+      <div>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.desc)}</p>
+        <p class="small">👤 Muallif: <b>${escapeHtml(item.author || "Noma'lum")}</b></p>
+        ${logged === item.login ? `
+          <div class="news-actions">
+            <button class="secondary" onclick="editNews(${index})">✏️ Tahrirlash</button>
+            <button class="danger" onclick="deleteNews(${index})">🗑️ O‘chirish</button>
+          </div>` : ''}
+      </div>
+    `;
+    ul.appendChild(li);
+  });
+}
+
+function escapeHtml(str) {
+  if (!str) return "";
+  return str.replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]); });
+}
+
+function addNews() {
+  const title = document.getElementById('titleInput').value.trim();
+  const desc = document.getElementById('descInput').value.trim();
+  const file = document.getElementById('imageInput').files[0];
+  if (!title || !desc) { alert("Sarlavha va izohni kiriting."); return; }
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = e => saveNews({ title, desc, img: e.target.result });
+    reader.readAsDataURL(file);
+  } else {
+    saveNews({ title, desc, img: "" });
+  }
+}
+
+function saveNews(item) {
+  const logged = sessionStorage.getItem("loggedUser");
+  if (logged && allowedUsers[logged]) {
+    item.author = allowedUsers[logged].name;
+    item.login = logged;
+  }
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem(newsKey)) || []; } catch(e){ arr = []; }
+  arr.push(item);
+  localStorage.setItem(newsKey, JSON.stringify(arr));
+  renderNews(arr);
+  cancelAdd();
+  document.getElementById('addMsg').textContent = "Yangilik muvaffaqiyatli qo‘shildi ✅";
+  setTimeout(()=> document.getElementById('addMsg').textContent = "", 3000);
+}
+
+function cancelAdd() {
+  document.getElementById('titleInput').value = "";
+  document.getElementById('descInput').value = "";
+  document.getElementById('imageInput').value = "";
+  document.getElementById('addMsg').textContent = "";
+}
+
+function deleteNews(index) {
+  if (!confirm("Ushbu yangilikni o‘chirmoqchimisiz?")) return;
+  let arr = JSON.parse(localStorage.getItem(newsKey)) || [];
+  arr.splice(index, 1);
+  localStorage.setItem(newsKey, JSON.stringify(arr));
+  renderNews(arr);
+}
+
+function editNews(index) {
+  let arr = JSON.parse(localStorage.getItem(newsKey)) || [];
+  const item = arr[index];
+  const newTitle = prompt("Yangi sarlavha:", item.title);
+  if (newTitle === null) return;
+  const newDesc = prompt("Yangi izoh:", item.desc);
+  if (newDesc === null) return;
+  item.title = newTitle.trim();
+  item.desc = newDesc.trim();
+  arr[index] = item;
+  localStorage.setItem(newsKey, JSON.stringify(arr));
+  renderNews(arr);
+}
+</script>
+</body>
+</html>

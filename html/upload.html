@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login va Rasm Yuklash - Maktab Cho'tkisi</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f7f9fc;
+      margin: 0; padding: 40px 20px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    h1 {
+      color: #004080;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="file"] {
+      width: 300px;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      outline: none;
+      display: block;
+    }
+    button {
+      background: #004080;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 15px;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #0066cc;
+    }
+    #uploadArea {
+      margin-top: 30px;
+      display: none;
+      text-align: center;
+    }
+    #uploadStatus {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Maktab Login va Rasm Yuklash</h1>
+
+  <input type="text" id="loginUser" placeholder="Login" autocomplete="off" />
+  <input type="password" id="loginPass" placeholder="Parol" autocomplete="off" />
+  <button id="loginBtn">Kirish</button>
+
+  <div id="uploadArea">
+    <input type="file" id="imageFile" accept="image/*" />
+    <button id="uploadBtn">Yuklash</button>
+    <p id="uploadStatus"></p>
+  </div>
+
+  <script>
+    const allowedUsers = {
+      'oqituvchi': 'parol123',
+      'direktor': 'admin123',
+      'zavch': 'zavch123'
+    };
+
+    const loginBtn = document.getElementById('loginBtn');
+    const loginUser = document.getElementById('loginUser');
+    const loginPass = document.getElementById('loginPass');
+    const uploadArea = document.getElementById('uploadArea');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const imageFile = document.getElementById('imageFile');
+    const uploadStatus = document.getElementById('uploadStatus');
+
+    loginBtn.addEventListener('click', () => {
+      const user = loginUser.value.trim();
+      const pass = loginPass.value.trim();
+      if(allowedUsers[user] && allowedUsers[user] === pass){
+        alert('Kirish muvaffaqiyatli!');
+        uploadArea.style.display = 'block';
+      } else {
+        alert('Login yoki parol noto‘g‘ri!');
+        uploadArea.style.display = 'none';
+      }
+    });
+
+    uploadBtn.addEventListener('click', () => {
+      const file = imageFile.files[0];
+      if(!file){
+        uploadStatus.textContent = "Rasm tanlang!";
+        uploadStatus.style.color = 'red';
+        return;
+      }
+      if(!file.type.startsWith('image/')){
+        uploadStatus.textContent = "Faqat rasm fayllarini yuklash mumkin!";
+        uploadStatus.style.color = 'red';
+        return;
+      }
+      // Bu yerda serverga yuborish kodi kerak bo'ladi
+      uploadStatus.style.color = 'green';
+      uploadStatus.textContent = "Rasm yuklandi (faqat demo)!";
+      imageFile.value = '';
+    });
+  </script>
+
+</body>
+</html>
